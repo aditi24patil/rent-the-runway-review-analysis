@@ -21,7 +21,7 @@ A rental platform receives thousands of reviews and cannot read them all. This p
 
 ## 2. Data
 
-- **Source:** Rent the Runway reviews dataset (`renttherunway_final_data.json`, one JSON record per line). *Add the link to where you downloaded it here.* The raw file is not included in this repo.
+- **Source:** Rent the Runway reviews dataset (`renttherunway_final_data.json`, one JSON record per line). *https://tullie.ai/blog/renttherunway-dataset-deep-dive-into-fashion-fit-context-and-recommendation-challenges* The raw file is not included in this repo.
 - **Size:** 192,544 raw reviews, 190,088 after cleaning. Reviews dated 2010-2018 (mostly 2014-2017).
 - **Key columns:** review text, review title, rating (2-10), fit (fit / small / large), item id, category, occasion, customer measurements (height, weight, bust size, body type, age), rented size.
 
@@ -78,7 +78,7 @@ Final model: TF-IDF (1-2 word n-grams) on title + text, Logistic Regression with
 **Findings**
 
 - **Which item it is matters far more than the customer's measurements.** Body measurements alone barely beat the baseline; adding item information raised macro F1 from about 0.33 to about 0.47.
-- On the test set the model catches about 68% of items that run small or large (recall), but only about 31-32% of its warnings are correct (precision). It is useful for **flagging items for a sizing note**, not for definite advice.
+- On the test set the model catches about 67% of items that run small or large (recall), but only about 31-32% of its warnings are correct (precision). It is useful for **flagging items for a sizing note**, not for definite advice.
 - The smoothing parameter for item statistics was tested at values from 1 to 200 and made no meaningful difference (macro F1 0.482-0.487).
 
 ## 5. Business insights
